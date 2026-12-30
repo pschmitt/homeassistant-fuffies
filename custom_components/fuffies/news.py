@@ -66,7 +66,7 @@ class News:
     def _was_provisional(self, booking: dict[str, Any], listed: set[str]) -> bool:
         """Whether this is the bank's final version of a booking that was already told."""
         if booking.get("was"):
-            return booking["was"] in self.seen
+            return any(old_id in self.seen for old_id in booking["was"])
         day = date.fromisoformat(booking["date"])
         for old_id, old in self.seen.items():
             if (

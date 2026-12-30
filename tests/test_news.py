@@ -79,7 +79,7 @@ def test_a_second_purchase_while_the_first_is_provisional() -> None:
 
 def test_was_is_used_when_fuffies_gives_it() -> None:
     news = started(booking("p", pending=True, amount=-10.0))
-    final = booking("f", amount=-10.5, was="p")
+    final = booking("f", amount=-10.5, was=["p"])
     assert ids(news.look([final], [CHECKING], complete=True)) == []
 
 
