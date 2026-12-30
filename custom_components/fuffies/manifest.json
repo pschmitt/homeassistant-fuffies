@@ -1,0 +1,17 @@
+{
+  "domain": "fuffies",
+  "name": "Fuffies",
+  "codeowners": [
+    "@pschmitt"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/pschmitt/homeassistant-fuffies",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/pschmitt/homeassistant-fuffies/issues",
+  "loggers": [
+    "custom_components.fuffies"
+  ],
+  "requirements": [],
+  "version": "0.1.0"
+}

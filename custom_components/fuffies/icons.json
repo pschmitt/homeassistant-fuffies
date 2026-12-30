@@ -1,0 +1,84 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "default": "mdi:book-check-outline",
+        "state": {
+          "on": "mdi:book-alert-outline"
+        }
+      }
+    },
+    "event": {
+      "booking": {
+        "default": "mdi:bank-transfer"
+      }
+    },
+    "sensor": {
+      "balance": {
+        "default": "mdi:bank"
+      },
+      "cash": {
+        "default": "mdi:cash-multiple"
+      },
+      "expected": {
+        "default": "mdi:calendar-end"
+      },
+      "fixed_costs": {
+        "default": "mdi:calendar-sync"
+      },
+      "goal": {
+        "default": "mdi:piggy-bank"
+      },
+      "income": {
+        "default": "mdi:cash-plus"
+      },
+      "invested": {
+        "default": "mdi:sprout"
+      },
+      "investments": {
+        "default": "mdi:chart-line"
+      },
+      "last_booking": {
+        "default": "mdi:calendar-check"
+      },
+      "left": {
+        "default": "mdi:wallet"
+      },
+      "limit": {
+        "default": "mdi:speedometer"
+      },
+      "next_fixed_cost": {
+        "default": "mdi:calendar-arrow-right"
+      },
+      "price": {
+        "default": "mdi:tag"
+      },
+      "spent": {
+        "default": "mdi:cash-minus"
+      },
+      "to_come": {
+        "default": "mdi:cash-clock"
+      },
+      "uncategorised": {
+        "default": "mdi:tag-off"
+      },
+      "units": {
+        "default": "mdi:scale-balance"
+      },
+      "wealth": {
+        "default": "mdi:safe"
+      }
+    }
+  },
+  "services": {
+    "search": {
+      "service": "mdi:magnify"
+    },
+    "set_category": {
+      "service": "mdi:tag-edit"
+    },
+    "transfer_code": {
+      "service": "mdi:qrcode"
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit Fuffies verbinden",
+        "description": "Erstelle in Fuffies unter „Settings“, „Access for other programs“, ein Token. Für alle Sensoren und Ereignisse reicht eines, das nur lesen darf.",
+        "data": {
+          "url": "Adresse",
+          "token": "Token",
+          "verify_ssl": "TLS-Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Die, die du im Browser öffnest, zum Beispiel fuffies.example.com",
+          "token": "Es beginnt mit fuffies_",
+          "verify_ssl": "Nur bei einem selbst erstellten Zertifikat ausschalten."
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "data": {
+          "url": "Adresse",
+          "token": "Neues Token",
+          "verify_ssl": "TLS-Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Die, die du im Browser öffnest, zum Beispiel fuffies.example.com",
+          "token": "Leer lassen, um das jetzige zu behalten.",
+          "verify_ssl": "Nur bei einem selbst erstellten Zertifikat ausschalten."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neues Token nötig",
+        "description": "Fuffies unter {url} lehnt das Token ab. Erstelle dort unter „Settings“, „Access for other programs“, ein neues.",
+        "data": {
+          "token": "Token"
+        },
+        "data_description": {
+          "token": "Es beginnt mit fuffies_"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unter dieser Adresse antwortet kein Fuffies",
+      "invalid_auth": "Fuffies lehnt dieses Token ab",
+      "invalid_url": "Das ist keine Webadresse",
+      "https_needed": "Bitte https verwenden. Einfaches http geht nur im lokalen Netz, denn das Token wäre unterwegs lesbar."
+    },
+    "abort": {
+      "already_configured": "Dieser Server ist schon eingerichtet",
+      "reauth_successful": "Das neue Token funktioniert",
+      "reconfigure_successful": "Die Verbindung wurde geändert"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abfrageintervall",
+        "data": {
+          "scan_interval": "Fuffies abfragen alle"
+        },
+        "data_description": {
+          "scan_interval": "In Minuten. Wenn sich nichts geändert hat, wird fast nichts übertragen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problem im Kassenbuch"
+      }
+    },
+    "event": {
+      "booking": {
+        "name": "Buchung",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "booking": "Neue Buchung"
+            }
+          },
+          "amount": {
+            "name": "Betrag"
+          },
+          "payee": {
+            "name": "Empfänger oder Auftraggeber"
+          },
+          "note": {
+            "name": "Verwendungszweck"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "date": {
+            "name": "Datum"
+          },
+          "pending": {
+            "name": "Vorgemerkt"
+          },
+          "booking_id": {
+            "name": "Buchungs-ID"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "balance": {
+        "name": "Kontostand"
+      },
+      "last_booking": {
+        "name": "Letzte Buchung"
+      },
+      "units": {
+        "name": "{currency} Bestand"
+      },
+      "price": {
+        "name": "{currency} Kurs"
+      },
+      "left": {
+        "name": "Diesen Monat übrig",
+        "state_attributes": {
+          "allowance_source": {
+            "name": "Herkunft des Budgets",
+            "state": {
+              "set": "Von dir festgelegt",
+              "usual": "Übliches Einkommen"
+            }
+          }
+        }
+      },
+      "spent": {
+        "name": "Diesen Monat ausgegeben"
+      },
+      "income": {
+        "name": "Einnahmen diesen Monat"
+      },
+      "invested": {
+        "name": "Diesen Monat angelegt"
+      },
+      "expected": {
+        "name": "Erwartete Ausgaben diesen Monat"
+      },
+      "to_come": {
+        "name": "Kommt noch"
+      },
+      "wealth": {
+        "name": "Gesamtvermögen"
+      },
+      "cash": {
+        "name": "Guthaben"
+      },
+      "investments": {
+        "name": "Anlagen"
+      },
+      "fixed_costs": {
+        "name": "Fixkosten pro Monat"
+      },
+      "uncategorised": {
+        "name": "Buchungen ohne Kategorie",
+        "unit_of_measurement": "Buchungen"
+      },
+      "next_fixed_cost": {
+        "name": "Nächste Fixkosten"
+      },
+      "limit": {
+        "name": "Limit {name}"
+      },
+      "goal": {
+        "name": "Sparziel {name}"
+      }
+    }
+  },
+  "exceptions": {
+    "token_refused": {
+      "message": "Fuffies lehnt das Token ab"
+    },
+    "read_only": {
+      "message": "Das Token darf nur lesen. Erstelle in Fuffies eines, das auch ändern darf."
+    },
+    "refused": {
+      "message": "Fuffies sagt: {message}"
+    },
+    "failed": {
+      "message": "Fuffies konnte nicht gefragt werden: {message}"
+    },
+    "not_loaded": {
+      "message": "Dieser Fuffies-Server ist nicht eingerichtet oder nicht geladen"
+    },
+    "several_servers": {
+      "message": "Es gibt mehrere Fuffies-Server: gib mit config_entry_id an, welcher gemeint ist"
+    },
+    "unknown_category": {
+      "message": "Fuffies hat dafür keine Kategorie {category}"
+    },
+    "unknown_account": {
+      "message": "Es gibt kein Konto {account} oder mehrere davon"
+    }
+  },
+  "services": {
+    "search": {
+      "name": "Buchungen suchen",
+      "description": "Gibt die passenden Buchungen zurück, die neuesten zuerst.",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "Wörter oder ein Betrag. Alle müssen vorkommen."
+        },
+        "month": {
+          "name": "Monat",
+          "description": "Wie 2026-12."
+        },
+        "category": {
+          "name": "Kategorie",
+          "description": "Name oder ID einer Kategorie."
+        },
+        "account": {
+          "name": "Konto",
+          "description": "Name oder ID eines Kontos."
+        },
+        "limit": {
+          "name": "Höchstzahl",
+          "description": "So viele Buchungen höchstens zurückgeben."
+        },
+        "config_entry_id": {
+          "name": "Server",
+          "description": "Nur nötig, wenn mehrere Fuffies-Server eingerichtet sind."
+        }
+      }
+    },
+    "set_category": {
+      "name": "Kategorie setzen",
+      "description": "Gibt einer Buchung eine andere Kategorie. Das Token muss ändern dürfen.",
+      "fields": {
+        "booking_id": {
+          "name": "Buchungs-ID",
+          "description": "Aus einem Ereignis oder einer Suche."
+        },
+        "category": {
+          "name": "Kategorie",
+          "description": "Name oder ID. Weglassen, um die eigene Wahl zurückzunehmen."
+        },
+        "always": {
+          "name": "Immer",
+          "description": "Auch für alle anderen Buchungen dieses Empfängers."
+        },
+        "config_entry_id": {
+          "name": "Server",
+          "description": "Nur nötig, wenn mehrere Fuffies-Server eingerichtet sind."
+        }
+      }
+    },
+    "transfer_code": {
+      "name": "GiroCode erstellen",
+      "description": "Gibt den Code für eine Überweisung zurück, den eine Banking-App scannen kann. Es fließt kein Geld. Das Token muss ändern dürfen.",
+      "fields": {
+        "name": {
+          "name": "Empfänger",
+          "description": "Wer das Geld bekommt."
+        },
+        "iban": {
+          "name": "IBAN",
+          "description": "Das Konto des Empfängers."
+        },
+        "amount": {
+          "name": "Betrag",
+          "description": "In Euro."
+        },
+        "text": {
+          "name": "Verwendungszweck",
+          "description": "Bis zu 140 Zeichen."
+        },
+        "config_entry_id": {
+          "name": "Server",
+          "description": "Nur nötig, wenn mehrere Fuffies-Server eingerichtet sind."
+        }
+      }
+    }
+  }
+}

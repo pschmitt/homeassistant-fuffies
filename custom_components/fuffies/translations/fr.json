@@ -1,0 +1,279 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Se connecter à Fuffies",
+        "description": "Créez un jeton dans Fuffies sous « Settings », « Access for other programs ». Un jeton en lecture seule suffit pour tous les capteurs et événements.",
+        "data": {
+          "url": "Adresse",
+          "token": "Jeton",
+          "verify_ssl": "Vérifier le certificat TLS"
+        },
+        "data_description": {
+          "url": "Celle que vous ouvrez dans le navigateur, par exemple fuffies.example.com",
+          "token": "Il commence par fuffies_",
+          "verify_ssl": "À désactiver uniquement pour un certificat que vous avez créé vous-même."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier la connexion",
+        "data": {
+          "url": "Adresse",
+          "token": "Nouveau jeton",
+          "verify_ssl": "Vérifier le certificat TLS"
+        },
+        "data_description": {
+          "url": "Celle que vous ouvrez dans le navigateur, par exemple fuffies.example.com",
+          "token": "Laissez vide pour garder le jeton actuel.",
+          "verify_ssl": "À désactiver uniquement pour un certificat que vous avez créé vous-même."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nouveau jeton nécessaire",
+        "description": "Fuffies à l'adresse {url} refuse le jeton. Créez-en un nouveau sous « Settings », « Access for other programs ».",
+        "data": {
+          "token": "Jeton"
+        },
+        "data_description": {
+          "token": "Il commence par fuffies_"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Aucune réponse de Fuffies à cette adresse",
+      "invalid_auth": "Fuffies refuse ce jeton",
+      "invalid_url": "Ce n'est pas une adresse web",
+      "https_needed": "Utilisez https. Le http simple n'est accepté que sur le réseau local, car le jeton serait lisible en chemin."
+    },
+    "abort": {
+      "already_configured": "Ce serveur est déjà configuré",
+      "reauth_successful": "Le nouveau jeton fonctionne",
+      "reconfigure_successful": "La connexion a été modifiée"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Intervalle de mise à jour",
+        "data": {
+          "scan_interval": "Interroger Fuffies toutes les"
+        },
+        "data_description": {
+          "scan_interval": "En minutes. Si rien n'a changé, presque rien n'est transféré."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problème du livre de comptes"
+      }
+    },
+    "event": {
+      "booking": {
+        "name": "Opération",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "booking": "Nouvelle opération"
+            }
+          },
+          "amount": {
+            "name": "Montant"
+          },
+          "payee": {
+            "name": "Bénéficiaire"
+          },
+          "note": {
+            "name": "Libellé"
+          },
+          "category": {
+            "name": "Catégorie"
+          },
+          "date": {
+            "name": "Date"
+          },
+          "pending": {
+            "name": "En attente"
+          },
+          "booking_id": {
+            "name": "ID de l'opération"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "balance": {
+        "name": "Solde"
+      },
+      "last_booking": {
+        "name": "Dernière opération"
+      },
+      "units": {
+        "name": "{currency} quantité"
+      },
+      "price": {
+        "name": "{currency} cours"
+      },
+      "left": {
+        "name": "Restant ce mois-ci",
+        "state_attributes": {
+          "allowance_source": {
+            "name": "Origine du budget",
+            "state": {
+              "set": "Fixé par vous",
+              "usual": "Revenu habituel"
+            }
+          }
+        }
+      },
+      "spent": {
+        "name": "Dépensé ce mois-ci"
+      },
+      "income": {
+        "name": "Revenus ce mois-ci"
+      },
+      "invested": {
+        "name": "Investi ce mois-ci"
+      },
+      "expected": {
+        "name": "Dépenses prévues ce mois-ci"
+      },
+      "to_come": {
+        "name": "Encore à venir"
+      },
+      "wealth": {
+        "name": "Patrimoine total"
+      },
+      "cash": {
+        "name": "Liquidités"
+      },
+      "investments": {
+        "name": "Placements"
+      },
+      "fixed_costs": {
+        "name": "Charges fixes par mois"
+      },
+      "uncategorised": {
+        "name": "Opérations sans catégorie",
+        "unit_of_measurement": "opérations"
+      },
+      "next_fixed_cost": {
+        "name": "Prochaine charge fixe"
+      },
+      "limit": {
+        "name": "Limite {name}"
+      },
+      "goal": {
+        "name": "Objectif {name}"
+      }
+    }
+  },
+  "exceptions": {
+    "token_refused": {
+      "message": "Fuffies refuse le jeton"
+    },
+    "read_only": {
+      "message": "Le jeton est en lecture seule. Créez dans Fuffies un jeton qui peut aussi modifier."
+    },
+    "refused": {
+      "message": "Fuffies répond : {message}"
+    },
+    "failed": {
+      "message": "Impossible d'interroger Fuffies : {message}"
+    },
+    "not_loaded": {
+      "message": "Ce serveur Fuffies n'est pas configuré ou pas chargé"
+    },
+    "several_servers": {
+      "message": "Il y a plusieurs serveurs Fuffies : précisez lequel avec config_entry_id"
+    },
+    "unknown_category": {
+      "message": "Fuffies n'a pas de catégorie {category} pour cela"
+    },
+    "unknown_account": {
+      "message": "Il n'y a pas de compte {account}, ou il y en a plusieurs"
+    }
+  },
+  "services": {
+    "search": {
+      "name": "Chercher des opérations",
+      "description": "Renvoie les opérations trouvées, les plus récentes d'abord.",
+      "fields": {
+        "text": {
+          "name": "Texte",
+          "description": "Des mots ou un montant. Tous doivent être présents."
+        },
+        "month": {
+          "name": "Mois",
+          "description": "Comme 2026-12."
+        },
+        "category": {
+          "name": "Catégorie",
+          "description": "Nom ou ID d'une catégorie."
+        },
+        "account": {
+          "name": "Compte",
+          "description": "Nom ou ID d'un compte."
+        },
+        "limit": {
+          "name": "Limite",
+          "description": "Nombre maximal d'opérations à renvoyer."
+        },
+        "config_entry_id": {
+          "name": "Serveur",
+          "description": "Nécessaire seulement si plusieurs serveurs Fuffies sont configurés."
+        }
+      }
+    },
+    "set_category": {
+      "name": "Définir la catégorie",
+      "description": "Change la catégorie d'une opération. Le jeton doit pouvoir modifier.",
+      "fields": {
+        "booking_id": {
+          "name": "ID de l'opération",
+          "description": "Issu d'un événement ou d'une recherche."
+        },
+        "category": {
+          "name": "Catégorie",
+          "description": "Nom ou ID. À omettre pour annuler votre choix."
+        },
+        "always": {
+          "name": "Toujours",
+          "description": "Aussi pour toutes les autres opérations de ce bénéficiaire."
+        },
+        "config_entry_id": {
+          "name": "Serveur",
+          "description": "Nécessaire seulement si plusieurs serveurs Fuffies sont configurés."
+        }
+      }
+    },
+    "transfer_code": {
+      "name": "Créer un GiroCode",
+      "description": "Renvoie le code d'un virement qu'une application bancaire peut scanner. Aucun argent ne bouge. Le jeton doit pouvoir modifier.",
+      "fields": {
+        "name": {
+          "name": "Bénéficiaire",
+          "description": "Qui reçoit l'argent."
+        },
+        "iban": {
+          "name": "IBAN",
+          "description": "Le compte du bénéficiaire."
+        },
+        "amount": {
+          "name": "Montant",
+          "description": "En euros."
+        },
+        "text": {
+          "name": "Libellé",
+          "description": "Jusqu'à 140 caractères."
+        },
+        "config_entry_id": {
+          "name": "Serveur",
+          "description": "Nécessaire seulement si plusieurs serveurs Fuffies sont configurés."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Fuffies",
+        "description": "Make a token in Fuffies under Settings, \"Access for other programs\". One that may only read is enough for all sensors and events.",
+        "data": {
+          "url": "Address",
+          "token": "Token",
+          "verify_ssl": "Verify the TLS certificate"
+        },
+        "data_description": {
+          "url": "The one you open in the browser, for example fuffies.example.com",
+          "token": "It starts with fuffies_",
+          "verify_ssl": "Turn this off only for a certificate you made yourself."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the connection",
+        "data": {
+          "url": "Address",
+          "token": "New token",
+          "verify_ssl": "Verify the TLS certificate"
+        },
+        "data_description": {
+          "url": "The one you open in the browser, for example fuffies.example.com",
+          "token": "Leave it empty to keep the present one.",
+          "verify_ssl": "Turn this off only for a certificate you made yourself."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New token needed",
+        "description": "Fuffies at {url} refuses the token. Make a new one there under Settings, \"Access for other programs\".",
+        "data": {
+          "token": "Token"
+        },
+        "data_description": {
+          "token": "It starts with fuffies_"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No answer from Fuffies at this address",
+      "invalid_auth": "Fuffies refuses this token",
+      "invalid_url": "This is not a web address",
+      "https_needed": "Use https. Plain http is accepted only in the local network, because the token would be readable on the way."
+    },
+    "abort": {
+      "already_configured": "This server is already set up",
+      "reauth_successful": "The new token works",
+      "reconfigure_successful": "The connection was changed"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Update interval",
+        "data": {
+          "scan_interval": "Ask Fuffies every"
+        },
+        "data_description": {
+          "scan_interval": "In minutes. If nothing changed, almost nothing is transferred."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Ledger problem"
+      }
+    },
+    "event": {
+      "booking": {
+        "name": "Booking",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "booking": "New booking"
+            }
+          },
+          "amount": {
+            "name": "Amount"
+          },
+          "payee": {
+            "name": "Payee"
+          },
+          "note": {
+            "name": "Note"
+          },
+          "category": {
+            "name": "Category"
+          },
+          "date": {
+            "name": "Date"
+          },
+          "pending": {
+            "name": "Pending"
+          },
+          "booking_id": {
+            "name": "Booking ID"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "balance": {
+        "name": "Balance"
+      },
+      "last_booking": {
+        "name": "Last booking"
+      },
+      "units": {
+        "name": "{currency} units"
+      },
+      "price": {
+        "name": "{currency} price"
+      },
+      "left": {
+        "name": "Left this month",
+        "state_attributes": {
+          "allowance_source": {
+            "name": "Allowance source",
+            "state": {
+              "set": "Set by you",
+              "usual": "Usual income"
+            }
+          }
+        }
+      },
+      "spent": {
+        "name": "Spent this month"
+      },
+      "income": {
+        "name": "Income this month"
+      },
+      "invested": {
+        "name": "Invested this month"
+      },
+      "expected": {
+        "name": "Expected spending this month"
+      },
+      "to_come": {
+        "name": "Still to come"
+      },
+      "wealth": {
+        "name": "Total wealth"
+      },
+      "cash": {
+        "name": "Cash"
+      },
+      "investments": {
+        "name": "Investments"
+      },
+      "fixed_costs": {
+        "name": "Fixed costs per month"
+      },
+      "uncategorised": {
+        "name": "Bookings without a category",
+        "unit_of_measurement": "bookings"
+      },
+      "next_fixed_cost": {
+        "name": "Next fixed cost"
+      },
+      "limit": {
+        "name": "Limit {name}"
+      },
+      "goal": {
+        "name": "Goal {name}"
+      }
+    }
+  },
+  "exceptions": {
+    "token_refused": {
+      "message": "Fuffies refuses the token"
+    },
+    "read_only": {
+      "message": "The token may only read. Make one in Fuffies that may also change things."
+    },
+    "refused": {
+      "message": "Fuffies says: {message}"
+    },
+    "failed": {
+      "message": "Fuffies could not be asked: {message}"
+    },
+    "not_loaded": {
+      "message": "This Fuffies server is not set up or not loaded"
+    },
+    "several_servers": {
+      "message": "There are several Fuffies servers: say which one with config_entry_id"
+    },
+    "unknown_category": {
+      "message": "Fuffies has no category {category} for this"
+    },
+    "unknown_account": {
+      "message": "There is no account {account}, or more than one"
+    }
+  },
+  "services": {
+    "search": {
+      "name": "Search bookings",
+      "description": "Returns the bookings that match, newest first.",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "Words or an amount. All of them must occur."
+        },
+        "month": {
+          "name": "Month",
+          "description": "Like 2026-12."
+        },
+        "category": {
+          "name": "Category",
+          "description": "Name or ID of a category."
+        },
+        "account": {
+          "name": "Account",
+          "description": "Name or ID of an account."
+        },
+        "limit": {
+          "name": "Limit",
+          "description": "The most bookings to return."
+        },
+        "config_entry_id": {
+          "name": "Server",
+          "description": "Only needed if several Fuffies servers are set up."
+        }
+      }
+    },
+    "set_category": {
+      "name": "Set category",
+      "description": "Gives a booking another category. The token must be allowed to change things.",
+      "fields": {
+        "booking_id": {
+          "name": "Booking ID",
+          "description": "From an event or a search."
+        },
+        "category": {
+          "name": "Category",
+          "description": "Name or ID. Leave it out to undo your choice."
+        },
+        "always": {
+          "name": "Always",
+          "description": "Also for all other bookings of this payee."
+        },
+        "config_entry_id": {
+          "name": "Server",
+          "description": "Only needed if several Fuffies servers are set up."
+        }
+      }
+    },
+    "transfer_code": {
+      "name": "Make a GiroCode",
+      "description": "Returns the code for a bank transfer that a banking app can scan. No money moves. The token must be allowed to change things.",
+      "fields": {
+        "name": {
+          "name": "Recipient",
+          "description": "Who gets the money."
+        },
+        "iban": {
+          "name": "IBAN",
+          "description": "The account of the recipient."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "In euros."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Up to 140 characters."
+        },
+        "config_entry_id": {
+          "name": "Server",
+          "description": "Only needed if several Fuffies servers are set up."
+        }
+      }
+    }
+  }
+}

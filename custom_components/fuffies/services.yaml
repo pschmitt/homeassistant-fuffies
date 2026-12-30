@@ -1,0 +1,80 @@
+search:
+  fields:
+    text:
+      example: corner market
+      selector:
+        text:
+    month:
+      example: "2026-12"
+      selector:
+        text:
+    category:
+      example: Groceries
+      selector:
+        text:
+    account:
+      example: Fernbank Checking
+      selector:
+        text:
+    limit:
+      default: 50
+      selector:
+        number:
+          min: 1
+          max: 500
+          mode: box
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: fuffies
+
+set_category:
+  fields:
+    booking_id:
+      required: true
+      example: demo-42
+      selector:
+        text:
+    category:
+      example: Groceries
+      selector:
+        text:
+    always:
+      default: false
+      selector:
+        boolean:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: fuffies
+
+transfer_code:
+  fields:
+    name:
+      required: true
+      example: Robin Example
+      selector:
+        text:
+    iban:
+      required: true
+      example: DE89 3704 0044 0532 0130 00
+      selector:
+        text:
+    amount:
+      required: true
+      example: 12.34
+      selector:
+        number:
+          min: 0.01
+          max: 999999.99
+          step: 0.01
+          mode: box
+          unit_of_measurement: EUR
+    text:
+      example: Invoice 1001
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: fuffies
