@@ -70,6 +70,27 @@ async def test_sensors(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
     assert value(hass, "sensor.broker_shares_fund_price") == "110.0"
 
 
+async def test_loan(hass: HomeAssistant, loaded: MockConfigEntry, fake: FakeFuffies) -> None:
+    loan = hass.states.get("sensor.fuffies_loan_harbour_flat")
+    assert loan.state == "75694.12"
+    assert loan.attributes["paid_back_percent"] == 21.1
+    assert loan.attributes["next_instalment"] == 516.12
+
+    fake.loans = None  # an older server
+    await poll(hass, loaded)
+    assert value(hass, "sensor.fuffies_loan_harbour_flat") == STATE_UNAVAILABLE
+    assert value(hass, "sensor.fuffies_cash") == "7234.56"
+
+
+async def test_logo(hass: HomeAssistant, loaded: MockConfigEntry, fake: FakeFuffies) -> None:
+    fake.accounts[0]["icon"] = "https://logos.example.com/fernbank.png"
+    fake.accounts[1]["icon"] = "/api/v1/pictures/abc"  # needs a sign-in
+    await poll(hass, loaded)
+    checking = hass.states.get("sensor.fernbank_checking_balance")
+    assert checking.attributes["entity_picture"] == "https://logos.example.com/fernbank.png"
+    assert "entity_picture" not in hass.states.get("sensor.fernbank_savings_balance").attributes
+
+
 async def test_nothing_deprecated(
     hass: HomeAssistant, loaded: MockConfigEntry, caplog: pytest.LogCaptureFixture
 ) -> None:

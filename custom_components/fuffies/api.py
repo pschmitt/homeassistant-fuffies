@@ -107,12 +107,14 @@ class FuffiesClient:
             raise FuffiesRefusedError(message)
         raise FuffiesError(f"unexpected answer from Fuffies (HTTP {status})")
 
-    async def get(self, path: str) -> Any:
-        """Read something that is asked again and again."""
+    async def get(self, path: str, missing: Any = None) -> Any:
+        """Read something that is asked again and again. `missing` is for servers that do not have it yet."""
         etag, before = self._known.get(path, (None, None))
         status, tag, data = await self._request("GET", f"/api/v1{path}", etag=etag)
         if status == 304:
             return before
+        if status == 404 and missing is not None:
+            return missing
         self._check(status, data)
         if tag:
             self._known[path] = (tag, data)

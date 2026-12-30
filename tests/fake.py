@@ -69,6 +69,12 @@ class FakeFuffies:
             {"id": 1, "name": "New bicycle", "target": 900.0, "account": SAVINGS, "due": None,
              "saved": 600.0, "perMonth": None},
         ]  # fmt: skip
+        # None: a server from before loans.
+        self.loans: list[dict[str, Any]] | None = [
+            {"id": 1, "terms": {"name": "Harbour flat"}, "debt": 75694.12, "paid": 20305.88, "share": 0.2115,
+             "next": {"date": TODAY.isoformat(), "payment": 516.12}, "end": "2041-11-05",
+             "interestLeft": 18658.0, "fixedUntil": "2031-12-05"},
+        ]  # fmt: skip
         self.fixed = [
             self.fixed_item("Harbour Homes", 890.0, 5),
             self.fixed_item("QX-4471", 19.9, 2),
@@ -116,6 +122,7 @@ class FakeFuffies:
         app.router.add_get("/api/v1/bookings/{id}", self._booking)
         app.router.add_patch("/api/v1/bookings/{id}", self._patch)
         app.router.add_post("/api/v1/transfers", self._transfer)
+        app.router.add_get("/api/v1/loans", self._loans)
         app.router.add_get("/healthz", self._health)
         return app
 
@@ -190,6 +197,11 @@ class FakeFuffies:
         return await self._json(
             {k: body[k] for k in ("name", "iban", "amount", "text")} | {"code": ["10", "01"]}
         )
+
+    async def _loans(self, request: web.Request) -> web.Response:
+        if self.loans is None:
+            return await self._json({"error": "no such address"}, 404)
+        return await self._json({"loans": self.loans, "suggestions": []})
 
     async def _health(self, request: web.Request) -> web.Response:
         return await self._json({"ok": bool(self.healthy)}, 503 if self.healthy is None else 200)

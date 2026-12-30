@@ -19,6 +19,7 @@ All amounts are in euros.
 | Bookings without a category (this month) | |
 | Limit, one per category with a limit: spent this month | `limit`, `left`, `usual` |
 | Goal, one per savings goal: saved so far | `target`, `due`, `per_month` |
+| Loan, one per loan: what is left to pay back | `paid_back`, `paid_back_percent`, `next_instalment`, `next_instalment_date`, `interest_to_come`, `end`, `rate_fixed_until` |
 | Ledger problem (binary sensor) | On when Fuffies finds errors in its ledger or has none loaded |
 
 ## One device per account
@@ -29,6 +30,8 @@ All amounts are in euros.
 | Last booking (a date) | |
 | Units, one per share or coin | `value`, `cost` |
 | Price, one per share or coin | `price_day` |
+
+The balance shows the logo of the bank if Fuffies knows one.
 
 `at_cost` is true when nobody knows a price for a holding, so that it counts
 with what it cost.

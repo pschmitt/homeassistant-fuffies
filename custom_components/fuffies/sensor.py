@@ -22,6 +22,7 @@ from homeassistant.util import dt as dt_util
 from .const import CURRENCY
 from .coordinator import FuffiesConfigEntry, FuffiesCoordinator, FuffiesData
 from .entity import FuffiesAccountEntity, FuffiesEntity
+from .news import web_logo
 
 PARALLEL_UPDATES = 0
 
@@ -163,6 +164,8 @@ async def async_setup_entry(
             add(("limit", category), lambda c=category: FuffiesLimit(coordinator, c))
         for goal in data.goals:
             add(("goal", str(goal)), lambda g=goal: FuffiesGoal(coordinator, g))
+        for loan in data.loans:
+            add(("loan", str(loan)), lambda i=loan: FuffiesLoan(coordinator, i))
         if new:
             async_add_entities(new)
 
@@ -278,6 +281,45 @@ class FuffiesGoal(FuffiesEntity, MoneySensor):
         return {"target": goal["target"], "due": goal["due"], "per_month": goal["perMonth"]}
 
 
+class FuffiesLoan(FuffiesEntity, MoneySensor):
+    """What is left to pay back of a loan."""
+
+    _attr_translation_key = "loan"
+
+    def __init__(self, coordinator: FuffiesCoordinator, loan: int) -> None:
+        super().__init__(coordinator, f"loan:{loan}")
+        self._id = loan
+        self._attr_translation_placeholders = {"name": coordinator.data.loans[loan]["terms"]["name"]}
+
+    @property
+    def _loan(self) -> dict[str, Any] | None:
+        data = self.coordinator.data
+        return data.loans.get(self._id) if data else None
+
+    @property
+    def available(self) -> bool:
+        return super().available and self._loan is not None
+
+    @property
+    def native_value(self) -> float | None:
+        return self._loan["debt"] if self._loan else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        if (loan := self._loan) is None:
+            return None
+        due = loan["next"] or {}
+        return {
+            "paid_back": loan["paid"],
+            "paid_back_percent": round(loan["share"] * 100, 1),
+            "next_instalment": due.get("payment"),
+            "next_instalment_date": due.get("date"),
+            "interest_to_come": loan["interestLeft"],
+            "end": loan["end"],
+            "rate_fixed_until": loan["fixedUntil"],
+        }
+
+
 class FuffiesBalance(FuffiesAccountEntity, MoneySensor):
     """What is in an account, in euros."""
 
@@ -289,6 +331,11 @@ class FuffiesBalance(FuffiesAccountEntity, MoneySensor):
     @property
     def native_value(self) -> float | None:
         return self.account["balance"] if self.account else None
+
+    @property
+    def entity_picture(self) -> str | None:
+        """The logo of the bank."""
+        return web_logo(self.account) if self.account else None
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:

@@ -15,6 +15,7 @@ Several new bookings at once are announced one by one, the oldest first.
 | `booking_id` | `demo-42` |
 | `date` | `2026-12-24` |
 | `payee` | `Corner Market` |
+| `logo` | Address of the logo of the shop, or `null` |
 | `note` | `Card payment` |
 | `kind` | `expense`, `income`, `transfer`, `shared`, `invest`, `opening` or `unmatched` |
 | `amount` | `-12.34` |

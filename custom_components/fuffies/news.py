@@ -16,12 +16,20 @@ def display_name(account: dict[str, Any]) -> str:
     return bank if bank == name else f"{bank} {name}"
 
 
+def web_logo(item: dict[str, Any]) -> str | None:
+    """The address of the logo of a shop or bank, if everybody can load it."""
+    icon = item.get("icon") or ""
+    return icon if icon.startswith("https://") else None
+
+
 def booking_data(booking: dict[str, Any], names: dict[str, str]) -> dict[str, Any]:
     """A booking as automations and scripts see it."""
     return {
         "booking_id": booking["id"],
         "date": booking["date"],
         "payee": booking["payee"],
+        # A picture kept by Fuffies itself needs a sign-in, so only logos of the web are of use.
+        "logo": web_logo(booking),
         "note": booking["note"],
         "kind": booking["kind"],
         "amount": booking["amount"],

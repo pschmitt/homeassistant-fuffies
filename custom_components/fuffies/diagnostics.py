@@ -34,7 +34,7 @@ async def async_get_config_entry_diagnostics(
     if data is not None:
         known = {
             name: [shape(v) for v in part.values()]
-            if name in ("accounts", "limits", "goals")
+            if name in ("accounts", "limits", "goals", "loans")
             else shape(part)
             for name, part in asdict(data).items()
             if name != "version"

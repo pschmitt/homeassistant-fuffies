@@ -41,6 +41,7 @@ class FuffiesData:
     goals: dict[int, dict[str, Any]]
     fixed: dict[str, Any]
     wealth: dict[str, Any]
+    loans: dict[int, dict[str, Any]]
 
     @property
     def names(self) -> dict[str, str]:
@@ -85,10 +86,11 @@ class FuffiesCoordinator(DataUpdateCoordinator[FuffiesData]):
             # The accounts come first: a booking of an account that is not listed yet
             # belongs to one that was just connected.
             accounts = await self.client.get("/accounts")
-            summary, plan, wealth, newest = await asyncio.gather(
+            summary, plan, wealth, loans, newest = await asyncio.gather(
                 self.client.get("/summary"),
                 self.client.get("/plan"),
                 self.client.get("/wealth"),
+                self.client.get("/loans", missing={"loans": []}),
                 self.client.get(f"/bookings?limit={WINDOW}"),
             )
             data = FuffiesData(
@@ -99,6 +101,7 @@ class FuffiesCoordinator(DataUpdateCoordinator[FuffiesData]):
                 goals={g["id"]: g for g in plan["goals"]},
                 fixed=plan["fixed"],
                 wealth=wealth[-1] if wealth else {},
+                loans={i["id"]: i for i in loans["loans"]},
             )
             new = await self._look_for_news(data, newest)
         except FuffiesAuthError as error:

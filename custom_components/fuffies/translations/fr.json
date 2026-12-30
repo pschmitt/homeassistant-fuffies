@@ -167,6 +167,9 @@
       },
       "goal": {
         "name": "Objectif {name}"
+      },
+      "loan": {
+        "name": "Prêt {name}"
       }
     }
   },

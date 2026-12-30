@@ -20,8 +20,8 @@ one connection for all your banks. All amounts are exact to the cent.
   coins the units and the price. New accounts show up without a restart.
 - **The month**: what is left, spent, earned and invested, what is still to
   come and how the month will probably end.
-- **Plan and wealth**: a sensor per limit and per savings goal, the next fixed
-  cost with payee and amount, cash, investments and total wealth.
+- **Plan and wealth**: a sensor per limit, savings goal and loan, the next
+  fixed cost with payee and amount, cash, investments and total wealth.
 - **An event per booking**: an event entity per account, and `fuffies_booking`
   on the event bus. Each booking is announced once, also after a restart. See
   [Events](docs/events.md).

@@ -167,6 +167,9 @@
       },
       "goal": {
         "name": "Sparziel {name}"
+      },
+      "loan": {
+        "name": "Kredit {name}"
       }
     }
   },
