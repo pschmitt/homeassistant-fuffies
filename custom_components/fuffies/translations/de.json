@@ -3,14 +3,14 @@
     "step": {
       "user": {
         "title": "Mit Fuffies verbinden",
-        "description": "Erstelle in Fuffies unter „Settings“, „Access for other programs“, ein Token. Für alle Sensoren und Ereignisse reicht eines, das nur lesen darf.",
+        "description": "Erstelle in Fuffies unter „Settings“, „API access“, ein Token. Für alle Sensoren und Ereignisse reicht eines mit Lesezugriff.",
         "data": {
           "url": "Adresse",
           "token": "Token",
           "verify_ssl": "TLS-Zertifikat prüfen"
         },
         "data_description": {
-          "url": "Die, die du im Browser öffnest, zum Beispiel fuffies.example.com",
+          "url": "Die Adresse, die du im Browser öffnest, zum Beispiel fuffies.example.com",
           "token": "Es beginnt mit fuffies_",
           "verify_ssl": "Nur bei einem selbst erstellten Zertifikat ausschalten."
         }
@@ -23,14 +23,14 @@
           "verify_ssl": "TLS-Zertifikat prüfen"
         },
         "data_description": {
-          "url": "Die, die du im Browser öffnest, zum Beispiel fuffies.example.com",
+          "url": "Die Adresse, die du im Browser öffnest, zum Beispiel fuffies.example.com",
           "token": "Leer lassen, um das jetzige zu behalten.",
           "verify_ssl": "Nur bei einem selbst erstellten Zertifikat ausschalten."
         }
       },
       "reauth_confirm": {
         "title": "Neues Token nötig",
-        "description": "Fuffies unter {url} lehnt das Token ab. Erstelle dort unter „Settings“, „Access for other programs“, ein neues.",
+        "description": "Fuffies unter {url} lehnt das Token ab. Erstelle dort unter „Settings“, „API access“, ein neues.",
         "data": {
           "token": "Token"
         },
@@ -56,10 +56,10 @@
       "init": {
         "title": "Abfrageintervall",
         "data": {
-          "scan_interval": "Fuffies abfragen alle"
+          "scan_interval": "Abfrageintervall (Minuten)"
         },
         "data_description": {
-          "scan_interval": "In Minuten. Wenn sich nichts geändert hat, wird fast nichts übertragen."
+          "scan_interval": "So oft prüft Home Assistant Fuffies auf Änderungen."
         }
       }
     }
@@ -142,7 +142,7 @@
         "name": "Erwartete Ausgaben diesen Monat"
       },
       "to_come": {
-        "name": "Kommt noch"
+        "name": "Noch ausstehende Fixkosten"
       },
       "wealth": {
         "name": "Gesamtvermögen"
@@ -179,19 +179,19 @@
       "message": "Fuffies lehnt das Token ab"
     },
     "read_only": {
-      "message": "Das Token darf nur lesen. Erstelle in Fuffies eines, das auch ändern darf."
+      "message": "Das Token hat nur Lesezugriff. Erstelle in Fuffies eines mit „Allow changes“."
     },
     "refused": {
-      "message": "Fuffies sagt: {message}"
+      "message": "Fehler von Fuffies: {message}"
     },
     "failed": {
-      "message": "Fuffies konnte nicht gefragt werden: {message}"
+      "message": "Fuffies ist nicht erreichbar: {message}"
     },
     "not_loaded": {
       "message": "Dieser Fuffies-Server ist nicht eingerichtet oder nicht geladen"
     },
     "several_servers": {
-      "message": "Es gibt mehrere Fuffies-Server: gib mit config_entry_id an, welcher gemeint ist"
+      "message": "Es gibt mehrere Fuffies-Server: wähle einen mit config_entry_id aus"
     },
     "unknown_category": {
       "message": "Fuffies hat dafür keine Kategorie {category}"
@@ -211,7 +211,7 @@
         },
         "month": {
           "name": "Monat",
-          "description": "Wie 2026-12."
+          "description": "Zum Beispiel 2026-12."
         },
         "category": {
           "name": "Kategorie",
@@ -233,7 +233,7 @@
     },
     "set_category": {
       "name": "Kategorie setzen",
-      "description": "Gibt einer Buchung eine andere Kategorie. Das Token muss ändern dürfen.",
+      "description": "Gibt einer Buchung eine andere Kategorie. Benötigt ein Token mit „Allow changes“.",
       "fields": {
         "booking_id": {
           "name": "Buchungs-ID",
@@ -255,7 +255,7 @@
     },
     "transfer_code": {
       "name": "GiroCode erstellen",
-      "description": "Gibt den Code für eine Überweisung zurück, den eine Banking-App scannen kann. Es fließt kein Geld. Das Token muss ändern dürfen.",
+      "description": "Gibt den Code für eine Überweisung zurück, den eine Banking-App scannen kann. Es fließt kein Geld. Benötigt ein Token mit „Allow changes“.",
       "fields": {
         "name": {
           "name": "Empfänger",

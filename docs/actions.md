@@ -5,7 +5,7 @@ one is meant.
 
 ## `fuffies.search`
 
-Returns the bookings that match, newest first. All fields are optional.
+Returns the transactions that match, newest first. All fields are optional.
 
 ```yaml
 - action: fuffies.search
@@ -23,7 +23,7 @@ Returns the bookings that match, newest first. All fields are optional.
 
 ## `fuffies.set_category`
 
-Needs a token that may change things.
+Needs a token that allows changes.
 
 ```yaml
 - action: fuffies.set_category
@@ -37,7 +37,7 @@ Needs a token that may change things.
 
 Checks a bank transfer and returns the GiroCode for it. Your banking app scans
 the code and asks you to confirm. Fuffies and Home Assistant move no money. Needs
-a token that may change things.
+a token that allows changes.
 
 ```yaml
 - action: fuffies.transfer_code

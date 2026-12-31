@@ -3,52 +3,52 @@
     "step": {
       "user": {
         "title": "Connect to Fuffies",
-        "description": "Make a token in Fuffies under Settings, \"Access for other programs\". One that may only read is enough for all sensors and events.",
+        "description": "Create a token in Fuffies under Settings, \"API access\". A read-only token is enough for all sensors and events.",
         "data": {
           "url": "Address",
           "token": "Token",
-          "verify_ssl": "Verify the TLS certificate"
+          "verify_ssl": "Verify TLS certificate"
         },
         "data_description": {
-          "url": "The one you open in the browser, for example fuffies.example.com",
-          "token": "It starts with fuffies_",
-          "verify_ssl": "Turn this off only for a certificate you made yourself."
+          "url": "The address you open in your browser, for example fuffies.example.com",
+          "token": "Starts with fuffies_",
+          "verify_ssl": "Only turn this off for a self-signed certificate."
         }
       },
       "reconfigure": {
-        "title": "Change the connection",
+        "title": "Edit connection",
         "data": {
           "url": "Address",
           "token": "New token",
-          "verify_ssl": "Verify the TLS certificate"
+          "verify_ssl": "Verify TLS certificate"
         },
         "data_description": {
-          "url": "The one you open in the browser, for example fuffies.example.com",
-          "token": "Leave it empty to keep the present one.",
-          "verify_ssl": "Turn this off only for a certificate you made yourself."
+          "url": "The address you open in your browser, for example fuffies.example.com",
+          "token": "Leave empty to keep the current token.",
+          "verify_ssl": "Only turn this off for a self-signed certificate."
         }
       },
       "reauth_confirm": {
-        "title": "New token needed",
-        "description": "Fuffies at {url} refuses the token. Make a new one there under Settings, \"Access for other programs\".",
+        "title": "New token required",
+        "description": "Fuffies at {url} rejected the token. Create a new one there under Settings, \"API access\".",
         "data": {
           "token": "Token"
         },
         "data_description": {
-          "token": "It starts with fuffies_"
+          "token": "Starts with fuffies_"
         }
       }
     },
     "error": {
-      "cannot_connect": "No answer from Fuffies at this address",
-      "invalid_auth": "Fuffies refuses this token",
-      "invalid_url": "This is not a web address",
-      "https_needed": "Use https. Plain http is accepted only in the local network, because the token would be readable on the way."
+      "cannot_connect": "Cannot reach Fuffies at this address",
+      "invalid_auth": "Fuffies rejected this token",
+      "invalid_url": "This is not a valid URL",
+      "https_needed": "Use https. Unencrypted http is only allowed on your local network."
     },
     "abort": {
-      "already_configured": "This server is already set up",
-      "reauth_successful": "The new token works",
-      "reconfigure_successful": "The connection was changed"
+      "already_configured": "This server is already configured",
+      "reauth_successful": "The token was updated",
+      "reconfigure_successful": "The connection was updated"
     }
   },
   "options": {
@@ -56,10 +56,10 @@
       "init": {
         "title": "Update interval",
         "data": {
-          "scan_interval": "Ask Fuffies every"
+          "scan_interval": "Update interval (minutes)"
         },
         "data_description": {
-          "scan_interval": "In minutes. If nothing changed, almost nothing is transferred."
+          "scan_interval": "How often Home Assistant checks Fuffies for changes."
         }
       }
     }
@@ -72,11 +72,11 @@
     },
     "event": {
       "booking": {
-        "name": "Booking",
+        "name": "Transaction",
         "state_attributes": {
           "event_type": {
             "state": {
-              "booking": "New booking"
+              "booking": "New transaction"
             }
           },
           "amount": {
@@ -98,7 +98,7 @@
             "name": "Pending"
           },
           "booking_id": {
-            "name": "Booking ID"
+            "name": "Transaction ID"
           }
         }
       }
@@ -108,7 +108,7 @@
         "name": "Balance"
       },
       "last_booking": {
-        "name": "Last booking"
+        "name": "Last transaction"
       },
       "units": {
         "name": "{currency} units"
@@ -123,7 +123,7 @@
             "name": "Allowance source",
             "state": {
               "set": "Set by you",
-              "income": "What came in",
+              "income": "This month's income",
               "usual": "Usual income"
             }
           }
@@ -142,10 +142,10 @@
         "name": "Expected spending this month"
       },
       "to_come": {
-        "name": "Still to come"
+        "name": "Upcoming fixed costs"
       },
       "wealth": {
-        "name": "Total wealth"
+        "name": "Net worth"
       },
       "cash": {
         "name": "Cash"
@@ -157,8 +157,8 @@
         "name": "Fixed costs per month"
       },
       "uncategorised": {
-        "name": "Bookings without a category",
-        "unit_of_measurement": "bookings"
+        "name": "Uncategorized transactions",
+        "unit_of_measurement": "transactions"
       },
       "next_fixed_cost": {
         "name": "Next fixed cost"
@@ -176,42 +176,42 @@
   },
   "exceptions": {
     "token_refused": {
-      "message": "Fuffies refuses the token"
+      "message": "Fuffies rejected the token"
     },
     "read_only": {
-      "message": "The token may only read. Make one in Fuffies that may also change things."
+      "message": "The token is read-only. Create one in Fuffies with \"Allow changes\" turned on."
     },
     "refused": {
-      "message": "Fuffies says: {message}"
+      "message": "Error from Fuffies: {message}"
     },
     "failed": {
-      "message": "Fuffies could not be asked: {message}"
+      "message": "Cannot reach Fuffies: {message}"
     },
     "not_loaded": {
-      "message": "This Fuffies server is not set up or not loaded"
+      "message": "This Fuffies server is not configured or not loaded"
     },
     "several_servers": {
-      "message": "There are several Fuffies servers: say which one with config_entry_id"
+      "message": "There are several Fuffies servers. Choose one with config_entry_id"
     },
     "unknown_category": {
-      "message": "Fuffies has no category {category} for this"
+      "message": "Category {category} is not available for this transaction"
     },
     "unknown_account": {
-      "message": "There is no account {account}, or more than one"
+      "message": "Account {account} was not found or is not unique"
     }
   },
   "services": {
     "search": {
-      "name": "Search bookings",
-      "description": "Returns the bookings that match, newest first.",
+      "name": "Search transactions",
+      "description": "Returns matching transactions, newest first.",
       "fields": {
         "text": {
           "name": "Text",
-          "description": "Words or an amount. All of them must occur."
+          "description": "Words or an amount. All words must match."
         },
         "month": {
           "name": "Month",
-          "description": "Like 2026-12."
+          "description": "For example 2026-12."
         },
         "category": {
           "name": "Category",
@@ -223,59 +223,59 @@
         },
         "limit": {
           "name": "Limit",
-          "description": "The most bookings to return."
+          "description": "Maximum number of transactions to return."
         },
         "config_entry_id": {
           "name": "Server",
-          "description": "Only needed if several Fuffies servers are set up."
+          "description": "Only needed if you have several Fuffies servers."
         }
       }
     },
     "set_category": {
       "name": "Set category",
-      "description": "Gives a booking another category. The token must be allowed to change things.",
+      "description": "Changes the category of a transaction. Needs a token that allows changes.",
       "fields": {
         "booking_id": {
-          "name": "Booking ID",
+          "name": "Transaction ID",
           "description": "From an event or a search."
         },
         "category": {
           "name": "Category",
-          "description": "Name or ID. Leave it out to undo your choice."
+          "description": "Name or ID. Leave empty to undo your choice."
         },
         "always": {
           "name": "Always",
-          "description": "Also for all other bookings of this payee."
+          "description": "Apply to all transactions of this payee."
         },
         "config_entry_id": {
           "name": "Server",
-          "description": "Only needed if several Fuffies servers are set up."
+          "description": "Only needed if you have several Fuffies servers."
         }
       }
     },
     "transfer_code": {
-      "name": "Make a GiroCode",
-      "description": "Returns the code for a bank transfer that a banking app can scan. No money moves. The token must be allowed to change things.",
+      "name": "Create GiroCode",
+      "description": "Returns a QR code for a bank transfer that you scan with your banking app. No money is moved. Needs a token that allows changes.",
       "fields": {
         "name": {
           "name": "Recipient",
-          "description": "Who gets the money."
+          "description": "Name of the recipient."
         },
         "iban": {
           "name": "IBAN",
-          "description": "The account of the recipient."
+          "description": "IBAN of the recipient."
         },
         "amount": {
           "name": "Amount",
           "description": "In euros."
         },
         "text": {
-          "name": "Text",
+          "name": "Reference",
           "description": "Up to 140 characters."
         },
         "config_entry_id": {
           "name": "Server",
-          "description": "Only needed if several Fuffies servers are set up."
+          "description": "Only needed if you have several Fuffies servers."
         }
       }
     }

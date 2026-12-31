@@ -6,17 +6,17 @@ All amounts are in euros.
 
 | Sensor | Attributes |
 |--------|------------|
-| Left this month | `allowance`, `allowance_source` (`set` or `usual`) |
+| Left this month | `allowance`, `allowance_source` (`set`, `income` or `usual`) |
 | Spent this month | `usual_by_now` |
 | Income this month | |
 | Invested this month | |
 | Expected spending this month | |
-| Still to come | `count` of the fixed costs that are due |
-| Total wealth | `shared_accounts`, which are not part of the total |
+| Upcoming fixed costs | `count` of the fixed costs that are due |
+| Net worth | `shared_accounts`, which are not part of the total |
 | Cash, Investments | |
 | Fixed costs per month | `income`, the regular income per month |
 | Next fixed cost (a date) | `payee`, `amount`, `every`, `category` |
-| Bookings without a category (this month) | |
+| Uncategorized transactions (this month) | |
 | Limit, one per category with a limit: spent this month | `limit`, `left`, `usual` |
 | Goal, one per savings goal: saved so far | `target`, `due`, `per_month` |
 | Loan, one per loan: what is left to pay back | `paid_back`, `paid_back_percent`, `next_instalment`, `next_instalment_date`, `interest_to_come`, `end`, `rate_fixed_until` |
@@ -27,7 +27,7 @@ All amounts are in euros.
 | Sensor | Attributes |
 |--------|------------|
 | Balance | `account_id`, `shared`, `pending` (the part that is provisional), `at_cost` |
-| Last booking (a date) | |
+| Last transaction (a date) | |
 | Units, one per share or coin | `value`, `cost` |
 | Price, one per share or coin | `price_day` |
 

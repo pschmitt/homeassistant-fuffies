@@ -372,7 +372,8 @@ class FuffiesHolding(FuffiesAccountEntity, SensorEntity):
         super().__init__(coordinator, account_id, f"{key}:{currency}")
         self._currency = currency
         self._attr_translation_key = key
-        self._attr_translation_placeholders = {"currency": currency}
+        held = self.holding or {}  # an older server gives no names
+        self._attr_translation_placeholders = {"currency": held.get("name") or currency}
 
     @property
     def holding(self) -> dict[str, Any] | None:

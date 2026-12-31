@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Se connecter à Fuffies",
-        "description": "Créez un jeton dans Fuffies sous « Settings », « Access for other programs ». Un jeton en lecture seule suffit pour tous les capteurs et événements.",
+        "description": "Créez un jeton dans Fuffies sous « Settings », « API access ». Un jeton en lecture seule suffit pour tous les capteurs et événements.",
         "data": {
           "url": "Adresse",
           "token": "Jeton",
@@ -30,7 +30,7 @@
       },
       "reauth_confirm": {
         "title": "Nouveau jeton nécessaire",
-        "description": "Fuffies à l'adresse {url} refuse le jeton. Créez-en un nouveau sous « Settings », « Access for other programs ».",
+        "description": "Fuffies à l'adresse {url} refuse le jeton. Créez-en un nouveau sous « Settings », « API access ».",
         "data": {
           "token": "Jeton"
         },
@@ -56,10 +56,10 @@
       "init": {
         "title": "Intervalle de mise à jour",
         "data": {
-          "scan_interval": "Interroger Fuffies toutes les"
+          "scan_interval": "Intervalle de mise à jour (minutes)"
         },
         "data_description": {
-          "scan_interval": "En minutes. Si rien n'a changé, presque rien n'est transféré."
+          "scan_interval": "Fréquence à laquelle Home Assistant vérifie les changements."
         }
       }
     }
@@ -142,7 +142,7 @@
         "name": "Dépenses prévues ce mois-ci"
       },
       "to_come": {
-        "name": "Encore à venir"
+        "name": "Charges fixes à venir"
       },
       "wealth": {
         "name": "Patrimoine total"
@@ -182,10 +182,10 @@
       "message": "Le jeton est en lecture seule. Créez dans Fuffies un jeton qui peut aussi modifier."
     },
     "refused": {
-      "message": "Fuffies répond : {message}"
+      "message": "Erreur de Fuffies : {message}"
     },
     "failed": {
-      "message": "Impossible d'interroger Fuffies : {message}"
+      "message": "Fuffies est injoignable : {message}"
     },
     "not_loaded": {
       "message": "Ce serveur Fuffies n'est pas configuré ou pas chargé"
@@ -211,7 +211,7 @@
         },
         "month": {
           "name": "Mois",
-          "description": "Comme 2026-12."
+          "description": "Par exemple 2026-12."
         },
         "category": {
           "name": "Catégorie",

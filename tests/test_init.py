@@ -40,12 +40,12 @@ async def test_sensors(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
         "income_this_month": "2950.0",
         "invested_this_month": "150.0",
         "expected_spending_this_month": "1700.0",
-        "still_to_come": "19.9",
-        "total_wealth": "7564.56",
+        "upcoming_fixed_costs": "19.9",
+        "net_worth": "7564.56",
         "cash": "7234.56",
         "investments": "330.0",
         "fixed_costs_per_month": "909.9",
-        "bookings_without_a_category": "2",
+        "uncategorized_transactions": "2",
         "next_fixed_cost": (TODAY + timedelta(2)).isoformat(),
         "limit_groceries": "210.5",
         "goal_new_bicycle": "600.0",
@@ -65,7 +65,7 @@ async def test_sensors(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
     assert balance.attributes["state_class"] == "total"
     assert balance.attributes["unit_of_measurement"] == "EUR"
     assert (balance.attributes["shared"], balance.attributes["pending"]) == (False, -9.99)
-    assert value(hass, "sensor.fernbank_checking_last_booking") == TODAY.isoformat()
+    assert value(hass, "sensor.fernbank_checking_last_transaction") == TODAY.isoformat()
     assert value(hass, "sensor.broker_shares_fund_units") == "3.0"
     assert value(hass, "sensor.broker_shares_fund_price") == "110.0"
 
@@ -119,7 +119,7 @@ async def test_accounts_come_and_go(hass: HomeAssistant, loaded: MockConfigEntry
     del fake.accounts[2]
     await poll(hass, loaded)
     assert value(hass, "sensor.newbank_card_balance") == "-20.0"
-    assert value(hass, "event.newbank_card_booking") == STATE_UNKNOWN
+    assert value(hass, "event.newbank_card_transaction") == STATE_UNKNOWN
     assert value(hass, "sensor.fernbank_savings_balance") == STATE_UNAVAILABLE
     assert value(hass, "sensor.broker_shares_fund_units") == STATE_UNAVAILABLE
     fake.accounts[1]["closed"] = False
@@ -141,7 +141,7 @@ async def test_limits_and_goals_come_and_go(
 async def test_new_bookings(hass: HomeAssistant, loaded: MockConfigEntry, fake: FakeFuffies) -> None:
     bus = async_capture_events(hass, EVENT_BOOKING)
     states = async_capture_events(hass, "state_changed")
-    assert value(hass, "event.fernbank_checking_booking") == STATE_UNKNOWN
+    assert value(hass, "event.fernbank_checking_transaction") == STATE_UNKNOWN
 
     fake.bookings[:0] = [
         booking("b5", -3.0),
@@ -153,14 +153,14 @@ async def test_new_bookings(hass: HomeAssistant, loaded: MockConfigEntry, fake: 
     assert [e.data["booking_id"] for e in bus] == ["b3", "b4", "b5"]
     assert bus[0].data["accounts"] == ["Fernbank Checking"]
     assert bus[1].data["amount"] == 250.0
-    seen = [e.data["new_state"] for e in states if e.data["entity_id"] == "event.fernbank_checking_booking"]
+    seen = [e.data["new_state"] for e in states if e.data["entity_id"] == "event.fernbank_checking_transaction"]
     assert [s.attributes["booking_id"] for s in seen] == ["b3", "b4", "b5"]
     assert [s.attributes["amount"] for s in seen] == [-1.0, -250.0, -3.0]
     assert len({s.state for s in seen}) == 3
     last = seen[-1].attributes
     assert (last["event_type"], last["payee"], last["note"]) == ("booking", "Corner Market", "Card payment")
     assert (last["category"], last["date"], last["pending"]) == ("Groceries", TODAY.isoformat(), False)
-    assert hass.states.get("event.fernbank_savings_booking").attributes["amount"] == 250.0
+    assert hass.states.get("event.fernbank_savings_transaction").attributes["amount"] == 250.0
 
     await poll(hass, loaded)
     assert len(bus) == 3
@@ -179,7 +179,7 @@ async def test_restart_tells_nothing_twice(
     await settle(hass)
     # b4 came while Home Assistant was away. Its event entity is made after it was found.
     assert [e.data["booking_id"] for e in bus] == ["b3", "b4"]
-    assert hass.states.get("event.fernbank_checking_booking").attributes["booking_id"] == "b4"
+    assert hass.states.get("event.fernbank_checking_transaction").attributes["booking_id"] == "b4"
 
 
 async def test_nothing_new_is_not_sent_again(
@@ -275,7 +275,7 @@ async def test_read_only_token(hass: HomeAssistant, entry: MockConfigEntry) -> N
     assert await hass.config_entries.async_setup(entry.entry_id)
     await settle(hass)
     assert value(hass, "sensor.fernbank_checking_balance") == "1234.56"
-    with pytest.raises(HomeAssistantError, match="may only read"):
+    with pytest.raises(HomeAssistantError, match="read-only"):
         await act(hass, "set_category", booking_id="b1", category="Groceries")
 
 
