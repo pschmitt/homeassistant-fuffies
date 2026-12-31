@@ -123,6 +123,7 @@
             "name": "Origine du budget",
             "state": {
               "set": "Fixé par vous",
+              "income": "Revenus du mois",
               "usual": "Revenu habituel"
             }
           }

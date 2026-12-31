@@ -123,6 +123,7 @@
             "name": "Herkunft des Budgets",
             "state": {
               "set": "Von dir festgelegt",
+              "income": "Einnahmen des Monats",
               "usual": "Übliches Einkommen"
             }
           }

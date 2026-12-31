@@ -123,6 +123,7 @@
             "name": "Allowance source",
             "state": {
               "set": "Set by you",
+              "income": "What came in",
               "usual": "Usual income"
             }
           }
