@@ -44,9 +44,11 @@ def booking_data(booking: dict[str, Any], names: dict[str, str]) -> dict[str, An
 def amount_for(booking: dict[str, Any], account: str) -> float:
     """The amount as this account sees it.
 
-    Fuffies gives one amount per booking. Between two accounts it lists the paying one
-    first, so the sign is known for both.
+    Older servers give one amount per booking only. Between two accounts they list the
+    paying one first, so the sign is known for both.
     """
+    if (exact := booking.get("amounts", {}).get(account)) is not None:
+        return exact
     accounts, amount = booking["accounts"], booking["amount"]
     if booking["kind"] in ("transfer", "shared") and len(accounts) == 2 and account in accounts:
         return -abs(amount) if accounts[0] == account else abs(amount)

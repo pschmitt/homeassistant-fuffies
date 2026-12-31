@@ -173,7 +173,7 @@ class FakeFuffies:
         }
 
     async def _me(self, request: web.Request) -> web.Response:
-        return await self._json({"name": "api", "version": "0.1.0"})
+        return await self._json({"name": "api", "version": "0.1.0", "server": "5e7e7e57"})
 
     def _find(self, request: web.Request) -> dict[str, Any] | None:
         return next((b for b in self.bookings if b["id"] == request.match_info["id"]), None)

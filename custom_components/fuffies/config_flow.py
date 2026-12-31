@@ -59,6 +59,7 @@ class FuffiesConfigFlow(ConfigFlow, domain=DOMAIN):
     """Asks for the address and a token."""
 
     VERSION = 1
+    _server: str
 
     @staticmethod
     @callback
@@ -77,11 +78,13 @@ class FuffiesConfigFlow(ConfigFlow, domain=DOMAIN):
         data[CONF_TOKEN] = data[CONF_TOKEN].strip()
         session = async_get_clientsession(self.hass, verify_ssl=data[CONF_VERIFY_SSL])
         try:
-            await FuffiesClient(session, data[CONF_URL], data[CONF_TOKEN]).me()
+            me = await FuffiesClient(session, data[CONF_URL], data[CONF_TOKEN]).me()
         except FuffiesAuthError:
             return {CONF_TOKEN: "invalid_auth"}
         except FuffiesError:
             return {"base": "cannot_connect"}
+        # The id stays when the address changes. Servers before 0.1.0 have none.
+        self._server = me.get("server") or data[CONF_URL]
         return {}
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -91,8 +94,9 @@ class FuffiesConfigFlow(ConfigFlow, domain=DOMAIN):
             data = dict(user_input)
             errors = await self._check(data)
             if not errors:
-                await self.async_set_unique_id(data[CONF_URL])
+                await self.async_set_unique_id(self._server)
                 self._abort_if_unique_id_configured()
+                self._async_abort_entries_match({CONF_URL: data[CONF_URL]})
                 return self.async_create_entry(title="Fuffies", data=data)
         return self.async_show_form(
             step_id="user",
@@ -108,13 +112,13 @@ class FuffiesConfigFlow(ConfigFlow, domain=DOMAIN):
             data = {**user_input, CONF_TOKEN: user_input.get(CONF_TOKEN) or entry.data[CONF_TOKEN]}
             errors = await self._check(data)
             if not errors:
-                await self.async_set_unique_id(data[CONF_URL])
+                await self.async_set_unique_id(self._server)
                 if any(
                     other.unique_id == self.unique_id and other.entry_id != entry.entry_id
                     for other in self._async_current_entries()
                 ):
                     return self.async_abort(reason="already_configured")
-                return self.async_update_reload_and_abort(entry, unique_id=data[CONF_URL], data=data)
+                return self.async_update_reload_and_abort(entry, unique_id=self._server, data=data)
         shown = user_input or {k: entry.data[k] for k in (CONF_URL, CONF_VERIFY_SSL)}
         return self.async_show_form(
             step_id="reconfigure",

@@ -88,3 +88,5 @@ def test_amount_for_each_side() -> None:
     assert amount_for(move, CHECKING) == -250.0
     assert amount_for(move, SAVINGS) == 250.0
     assert amount_for(booking("e"), CHECKING) == -12.34
+    split = {**booking("s"), "accounts": [CHECKING, SAVINGS], "amounts": {CHECKING: -10.0, SAVINGS: -2.34}}
+    assert [amount_for(split, a) for a in (CHECKING, SAVINGS)] == [-10.0, -2.34]

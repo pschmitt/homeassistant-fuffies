@@ -28,6 +28,16 @@ async def test_setup(hass: HomeAssistant, address: str) -> None:
     result = await start(hass, url=f"{address}/", token=f" {TOKEN} ")
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"] == {CONF_URL: address, CONF_TOKEN: TOKEN, CONF_VERIFY_SSL: True}
+    assert result["result"].unique_id == "5e7e7e57"
+    assert (await start(hass, url=address, token=TOKEN))["reason"] == "already_configured"
+    # The same server under another address is still the same.
+    moved = {**result["data"], CONF_URL: "https://old.example.com"}
+    hass.config_entries.async_update_entry(result["result"], data=moved)
+    await settle(hass)
+    assert (await start(hass, url=address, token=TOKEN))["reason"] == "already_configured"
+
+
+async def test_setup_knows_an_older_entry(hass: HomeAssistant, entry: MockConfigEntry, address: str) -> None:
     assert (await start(hass, url=address, token=TOKEN))["reason"] == "already_configured"
 
 
